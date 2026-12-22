@@ -20,9 +20,9 @@
 
   <!-- Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Optional Adsgram SDK (replace block IDs in tg-ads.js) -->
-  <script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
-  <script src="tg-ads.js"></script>
+  <!-- Adsgram SDK -->
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <script src="./tg-ads.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -299,7 +299,6 @@
           <div class="action-row">
             <button type="button" class="btn-secondary" id="btnRewardAd" data-i18n="rewardAd">+150 🪙 Реклама</button>
             <button type="button" class="btn-primary" id="btnRestart">ЕЩЁ ЗАЕЗД</button>
-            
             <button type="button" class="btn-secondary" id="btnEndMenu">В МЕНЮ</button>
           </div>
         </div>
@@ -307,14 +306,19 @@
     </div>
   </div>
 
-  
+  <script src="./economy-config.js"></script>
   <script src="./maps-tracks/tracks-data.js"></script>
+  <script src="./tg-adapter.js"></script>
   <script src="./audio-engine.js"></script>
   <script src="./ads-adapter.js"></script>
   <script src="./game.js"></script>
 
 <script>
 (function() {
+  if (window.TurboTG && typeof window.TurboTG.init === 'function') {
+    window.TurboTG.init();
+    return;
+  }
   const tg = window.Telegram && window.Telegram.WebApp;
   if (!tg) return;
   try {
